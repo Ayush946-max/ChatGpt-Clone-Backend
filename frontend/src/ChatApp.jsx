@@ -19,7 +19,7 @@ function ChatApp({ onLogout }) {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/api/chat", {
+      .get("https://chatgpt-clone-backend-apwa.onrender.com/api/chat", {
         withCredentials: true,
       })
       .then((res) => {
@@ -32,7 +32,7 @@ function ChatApp({ onLogout }) {
         }
       });
 
-    let socketInstance = io("http://localhost:3000", { withCredentials: true });
+    let socketInstance = io("https://chatgpt-clone-backend-apwa.onrender.com", { withCredentials: true });
     setSocket(socketInstance);
 
     socketInstance.on("ai-response", (data) => {
@@ -70,7 +70,7 @@ function ChatApp({ onLogout }) {
     }
 
     const res = await axios.post(
-      "http://localhost:3000/api/chat",
+      "https://chatgpt-clone-backend-apwa.onrender.com/api/chat",
       {
         title: title,
       },
@@ -93,7 +93,7 @@ function ChatApp({ onLogout }) {
 
   const getMessages = async (chatId) => {
     const res = await axios.get(
-      `http://localhost:3000/api/chat/messages/${chatId}`,
+      `https://chatgpt-clone-backend-apwa.onrender.com/api/chat/messages/${chatId}`,
       { withCredentials: true },
     );
 
@@ -127,7 +127,7 @@ function ChatApp({ onLogout }) {
   const deleteConversation = async (e, chatId) => {
     e.stopPropagation();
 
-    const res = await axios.delete(`http://localhost:3000/api/chat/${chatId}`, {
+    const res = await axios.delete(`https://chatgpt-clone-backend-apwa.onrender.com/api/chat/${chatId}`, {
       withCredentials: true,
     });
     setToast(res.data.message);

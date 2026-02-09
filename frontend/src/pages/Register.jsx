@@ -52,7 +52,7 @@ const Register = () => {
 
     try {
       await axios.post(
-        "http://localhost:3000/api/auth/register",
+        "https://chatgpt-clone-backend-apwa.onrender.com/api/auth/register",
         { fullName, email, password },
         { withCredentials: true },
       );

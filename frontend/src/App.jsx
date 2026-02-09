@@ -14,7 +14,7 @@ function App() {
     const checkAuth = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:3000/api/auth/current-user",
+          "https://chatgpt-clone-backend-apwa.onrender.com/api/auth/current-user",
           { withCredentials: true },
         );
 
@@ -36,7 +36,7 @@ function App() {
 
     try {
       await axios.post(
-        "http://localhost:3000/api/auth/logout",
+        "https://chatgpt-clone-backend-apwa.onrender.com/api/auth/logout",
         { user },
         { withCredentials: true },
       );

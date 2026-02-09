@@ -24,7 +24,7 @@ const Login = ({ setIsAuthenticated, setUser }) => {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/auth/login",
+        "https://chatgpt-clone-backend-apwa.onrender.com/api/auth/login",
         { email, password },
         { withCredentials: true },
       );
